@@ -8,7 +8,7 @@ dataSources:
     name: LiquidityHub
     network: base
     source:
-      address: "0xf17d8c0a52d8fcd968fa38fbbb0ea3685653d67a"
+      address: "0xa593A9bBBc65be342FF610a01e96da2EB8539FF2"
       abi: LiquidityHub
       startBlock: 27890959
     mapping:
@@ -16,41 +16,23 @@ dataSources:
       apiVersion: 0.0.9
       language: wasm/assemblyscript
       entities:
-        - Approval
         - AssetsLimitSet
         - Deposit
         - DepositProfit
-        - Initialized
-        - RoleAdminChanged
-        - RoleGranted
-        - RoleRevoked
         - TotalAssetsAdjustment
-        - Transfer
         - Withdraw
       abis:
         - name: LiquidityHub
           file: ./abis/LiquidityHub.json
       eventHandlers:
-        - event: Approval(indexed address,indexed address,uint256)
-          handler: handleApproval
         - event: AssetsLimitSet(uint256,uint256)
           handler: handleAssetsLimitSet
         - event: Deposit(indexed address,indexed address,uint256,uint256)
           handler: handleDeposit
         - event: DepositProfit(address,uint256)
           handler: handleDepositProfit
-        - event: Initialized(uint64)
-          handler: handleInitialized
-        - event: RoleAdminChanged(indexed bytes32,indexed bytes32,indexed bytes32)
-          handler: handleRoleAdminChanged
-        - event: RoleGranted(indexed bytes32,indexed address,indexed address)
-          handler: handleRoleGranted
-        - event: RoleRevoked(indexed bytes32,indexed address,indexed address)
-          handler: handleRoleRevoked
         - event: TotalAssetsAdjustment(uint256,uint256)
           handler: handleTotalAssetsAdjustment
-        - event: Transfer(indexed address,indexed address,uint256)
-          handler: handleTransfer
         - event: Withdraw(indexed address,indexed address,indexed address,uint256,uint256)
           handler: handleWithdraw
       file: ./src/liquidity-hub.ts

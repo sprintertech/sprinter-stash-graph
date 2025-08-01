@@ -1,6 +1,10 @@
 {
   "name": "sprinter-stash",
   "license": "UNLICENSED",
+  "packageManager": "yarn@4.3.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
@@ -14,5 +18,7 @@
     "@graphprotocol/graph-cli": "0.97.1",
     "@graphprotocol/graph-ts": "0.37.0"
   },
-  "devDependencies": { "matchstick-as": "0.6.0" }
+  "devDependencies": {
+    "matchstick-as": "0.6.0"
+  }
 }

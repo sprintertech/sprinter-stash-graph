@@ -21,8 +21,10 @@ yarn-error.log*
 
 # dotenv environment variables file
 .env
+.yarn
 
 # Testing
+data
 coverage
 coverage.json
 
@@ -32,3 +34,6 @@ typechain-types
 
 # Hardhat files
 cache
+
+# Idea
+.idea
