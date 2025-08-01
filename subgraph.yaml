@@ -1,0 +1,56 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: LiquidityHub
+    network: base
+    source:
+      address: "0xf17d8c0a52d8fcd968fa38fbbb0ea3685653d67a"
+      abi: LiquidityHub
+      startBlock: 27890959
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Approval
+        - AssetsLimitSet
+        - Deposit
+        - DepositProfit
+        - Initialized
+        - RoleAdminChanged
+        - RoleGranted
+        - RoleRevoked
+        - TotalAssetsAdjustment
+        - Transfer
+        - Withdraw
+      abis:
+        - name: LiquidityHub
+          file: ./abis/LiquidityHub.json
+      eventHandlers:
+        - event: Approval(indexed address,indexed address,uint256)
+          handler: handleApproval
+        - event: AssetsLimitSet(uint256,uint256)
+          handler: handleAssetsLimitSet
+        - event: Deposit(indexed address,indexed address,uint256,uint256)
+          handler: handleDeposit
+        - event: DepositProfit(address,uint256)
+          handler: handleDepositProfit
+        - event: Initialized(uint64)
+          handler: handleInitialized
+        - event: RoleAdminChanged(indexed bytes32,indexed bytes32,indexed bytes32)
+          handler: handleRoleAdminChanged
+        - event: RoleGranted(indexed bytes32,indexed address,indexed address)
+          handler: handleRoleGranted
+        - event: RoleRevoked(indexed bytes32,indexed address,indexed address)
+          handler: handleRoleRevoked
+        - event: TotalAssetsAdjustment(uint256,uint256)
+          handler: handleTotalAssetsAdjustment
+        - event: Transfer(indexed address,indexed address,uint256)
+          handler: handleTransfer
+        - event: Withdraw(indexed address,indexed address,indexed address,uint256,uint256)
+          handler: handleWithdraw
+      file: ./src/liquidity-hub.ts

@@ -1,0 +1,8 @@
+{
+  "base": {
+    "LiquidityHub": {
+      "address": "0xf17d8c0a52d8fcd968fa38fbbb0ea3685653d67a",
+      "startBlock": 27890959
+    }
+  }
+}
