@@ -25,6 +25,8 @@ type DepositProfit @entity(immutable: true) {
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!
+  # custom fields
+  totalAssets: BigInt! # Result of totalAssets() call
 }
 
 type TotalAssetsAdjustment @entity(immutable: true) {

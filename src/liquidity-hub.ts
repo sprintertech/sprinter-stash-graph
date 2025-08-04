@@ -3,7 +3,8 @@ import {
   Deposit as DepositEvent,
   DepositProfit as DepositProfitEvent,
   TotalAssetsAdjustment as TotalAssetsAdjustmentEvent,
-  Withdraw as WithdrawEvent
+  Withdraw as WithdrawEvent,
+  LiquidityHub
 } from "../generated/LiquidityHub/LiquidityHub"
 import {
   AssetsLimitSet,
@@ -12,6 +13,7 @@ import {
   TotalAssetsAdjustment,
   Withdraw
 } from "../generated/schema"
+import { BigInt } from "@graphprotocol/graph-ts"
 
 export function handleAssetsLimitSet(event: AssetsLimitSetEvent): void {
   let entity = new AssetsLimitSet(
@@ -53,6 +55,11 @@ export function handleDepositProfit(event: DepositProfitEvent): void {
   entity.blockNumber = event.block.number
   entity.blockTimestamp = event.block.timestamp
   entity.transactionHash = event.transaction.hash
+
+  // custom filed "totalAssets" used for apy calculation
+  const liquidityHubContract = LiquidityHub.bind(event.address)
+  const totalAssetsResult = liquidityHubContract.try_totalAssets()
+  entity.totalAssets = totalAssetsResult.reverted ? BigInt.zero() : totalAssetsResult.value
 
   entity.save()
 }
